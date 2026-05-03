@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#f5e6e8;
+}
+
+/* BLUR EFFECT */
+.blur{
+  filter: blur(5px);
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  padding:15px 20px;
+  flex-wrap:wrap;
+}
+
+.nav-links{
+  display:flex;
+  gap:15px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#333;
+  font-size:14px;
+  cursor:pointer;
+}
+
+/* HERO */
+.container{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:30px;
+  gap:20px;
+}
+
+.text h1{
+  font-size:50px;
+}
+
+.image img{
+  width:220px;
+}
+
+/* CARDS */
+.cards{
+  display:flex;
+  flex-wrap:wrap;
+}
+
+.card{
+  flex:1 1 50%;
+  padding:30px;
+  text-align:center;
+}
+
+.card img{
+  width:80px;
+}
+
+.card h2{
+  margin:10px 0;
+}
+
+.card button{
+  padding:10px 20px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+/* COLORS */
+.letter{background:#cfc6c2;}
+.gift{background:#e8a6ac;}
+.game{background:#d96c74;color:white;}
+.photo{background:#9c3b5a;color:white;}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.5);
+  justify-content:center;
+  align-items:center;
+  padding:15px;
+}
+
+.modal.active{
+  display:flex;
+}
+
+.modal-box{
+  background:#ffd6dc;
+  width:100%;
+  max-width:400px;
+  max-height:80vh;
+  overflow:auto;
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+}
+
+/* BUTTON */
+.back-btn{
+  margin-top:15px;
+  padding:10px;
+  border:none;
+  background:#ff8fa3;
+  color:white;
+  border-radius:5px;
+}
+
+/* GAME */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:15px;
+}
+
+.game-card{
+  background:white;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.flipped{background:#ffc0cb;}
+.matched{background:#ff69b4;color:white;}
+
+/* PHOTOS */
+.photos img{
+  width:100%;
+  margin:10px 0;
+  border-radius:10px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .container{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .text h1{
+    font-size:35px;
+  }
+
+  .cards{
+    flex-direction:column;
+  }
+
+  .card{
+    flex:1 1 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WRAPPER for blur -->
+<div id="mainContent">
+
+<!-- NAV -->
+<div class="navbar">
+  <b>FR: Rianne</b>
+  <div class="nav-links">
+    <a onclick="openModal('letter')">Letter</a>
+    <a onclick="openModal('gift')">Gift</a>
+    <a onclick="openModal('game')">Game</a>
+    <a onclick="openModal('photo')">Photos</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="container">
+  <div class="text">
+    <p>HI ADI,</p>
+    <h1>HAPPY<br>BIRTHDAY! &lt;3</h1>
+  </div>
+
+  <div class="image">
+    <img src="rose.webp" alt="rose">
+  </div>
+</div>
+
+<!-- CARDS -->
+<div class="cards">
+
+  <div class="card letter">
+    <img src="letter.png">
+    <h2>LETTER</h2>
+    <button onclick="openModal('letter')">READ</button>
+  </div>
+
+  <div class="card gift">
+    <img src="gift.webp">
+    <h2>GIFT</h2>
+    <button onclick="openModal('gift')">OPEN</button>
+  </div>
+
+  <div class="card game">
+    <img src="game.png">
+    <h2>GAME</h2>
+    <button onclick="openModal('game')">PLAY</button>
+  </div>
+
+  <div class="card photo">
+    <img src="pink-portfolio-folder-3d-icon-information-plastic-file-with-documentation-png.webp">
+    <h2>PHOTO</h2>
+    <button onclick="openModal('photo')">VIEW</button>
+  </div>
+
+</div>
+
+</div> <!-- END MAIN CONTENT -->
+
+<!-- MODALS -->
+
+<div class="modal" id="letter">
+  <div class="modal-box">
+    <h2>Happy Birthday, adi!</h2>
+    <br><p style="font-size: 12px;">to the one who brought so much joy, laughter, and happiness into my life, the one i’m still grateful for.</p>
+    <br><hr><br>
+    <br><p>cheers to your 21 years in this world. magkasing edad na tayo. you’ve made it this far, and i’m genuinely happy for you. you’re officially at your adulting stage now, and i hope life continues to shape you into an even more mature and wiser person as the years go by.
+        <br><br>i know you’ve been through a lot these past few months. it hasn’t been easy for you, but look at you now… still fighting, still standing, and becoming better in your own way. i’m really proud of you for that.
+        <br><br>i’m sorry, this is all i can give for now. i still hope you appreciate this small gift, even if it’s simple… because it comes from a place where you still matter so much.
+        <br><br>i’ve missed you. so much. and maybe this isn’t the right time to say it fully since today is supposed to be about your happiness, but i can’t help it. i’m still grateful that i had you in my life. thank you for coming into my world. i don’t regret a single moment we shared.
+        <br><br>i’ve loved you this far, in ways i can’t even fully explain, and i will always be thankful for the memories we once created together.
+        <br><br>i hope you’re doing okay, kyla. i hope you heal, grow, and find peace in everything you do.
+        <br><br>wishing you the best always. enjoy your day—it’s yours. go out, eat a lot, laugh with your friends, do whatever makes your heart feel light. do it today, tomorrow, and for all the days ahead.
+        <br><br>you deserve the very best. always.
+        <br><br>happy birthday, my adi.</p>
+    <button class="back-btn" onclick="closeModal()">Back</button>
+  </div>
+</div>
+
+<div class="modal" id="gift">
+  <div class="modal-box">
+    <h2>my gift for u</h2>
+    <button onclick="window.location.href='https://gifft.me/o/3d/vxqyl9xz7tleh6k2tg9f0hwv'">Open Gift</button>
+    <button class="back-btn" onclick="closeModal()">Back</button>
+  </div>
+</div>
+
+<div class="modal" id="game">
+  <div class="modal-box">
+    <h2>play this!</h2>
+    <div class="grid" id="grid"></div>
+    <p id="win"></p>
+    <button class="back-btn" onclick="closeModal()">Back</button>
+  </div>
+</div>
+
+<div class="modal" id="photo">
+  <div class="modal-box photos">
+    <h2>my old fav pics of urs</h2>
+    <img src="p1.jpg">
+    <img src="p2.jpg">
+    <img src="p3.jpg">
+    <img src="p4.jpg">
+    <img src="p5.jpg">
+    <button class="back-btn" onclick="closeModal()">Back</button>
+  </div>
+</div>
+
+<script>
+function openModal(id){
+  document.getElementById(id).classList.add("active");
+  document.getElementById("mainContent").classList.add("blur");
+
+  if(id==="game") initGame();
+}
+
+function closeModal(){
+  document.querySelectorAll(".modal").forEach(m=>m.classList.remove("active"));
+  document.getElementById("mainContent").classList.remove("blur");
+}
+
+/* GAME */
+let symbols=["❤️","🌹","💖","💕","💘","💝","🥰","😍"];
+let first=null, second=null, lock=false, matches=0;
+
+function initGame(){
+  let grid=document.getElementById("grid");
+  grid.innerHTML="";
+  matches=0;
+  document.getElementById("win").innerText="";
+
+  let cards=[...symbols,...symbols].sort(()=>Math.random()-0.5);
+
+  cards.forEach(sym=>{
+    let div=document.createElement("div");
+    div.className="game-card";
+    div.dataset.val=sym;
+
+    div.onclick=()=>{
+      if(lock || div.classList.contains("matched") || div===first) return;
+
+      div.innerText=sym;
+      div.classList.add("flipped");
+
+      if(!first){
+        first=div;
+      } else {
+        second=div;
+        lock=true;
+
+        if(first.dataset.val===second.dataset.val){
+          first.classList.add("matched");
+          second.classList.add("matched");
+          matches++;
+          reset();
+
+          if(matches===8){
+            document.getElementById("win").innerText="🎉 WAAAAH SO GALING 🎉";
+          }
+        } else {
+          setTimeout(()=>{
+            first.innerText="";
+            second.innerText="";
+            first.classList.remove("flipped");
+            second.classList.remove("flipped");
+            reset();
+          },700);
+        }
+      }
+    };
+
+    grid.appendChild(div);
+  });
+}
+
+function reset(){
+  first=null;
+  second=null;
+  lock=false;
+}
+</script>
+
+</body>
+</html>
